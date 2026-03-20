@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HenokTg - Digital Architect</title>    
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="glow-overlay"></div>
+
+    <div class="container">
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">HenokTg</div>
+            
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <span onclick="showPage('home')" class="active" id="link-home">HOME</span>
+                <div class="nav-dot"></div>
+                <span onclick="showPage('skills')" id="link-skills">SKILLS</span>
+                <div class="nav-dot"></div>
+                <span onclick="showPage('contact')" id="link-contact">CONTACT</span>
+                
+            </div>
+        </nav>
+
+        <!-- HOME SECTION  -->
+        <div id="home" class="page-section active">
+            <div class="content-wrapper">
+                <main class="hero">
+                    <h1>DIGITAL ARCHITECT:<br><span class="name">HENOKTG</span></h1>
+                    <p>BUILDING MODERN WEBSITES, WEB APPS,<br>AND HYBRID APPLICATIONS THAT SHINE.</p>
+                    <button class="main-cta" onclick="showPage('contact')">EXPLORE MY PROJECTS</button>
+                </main>
+
+                <div class="hero-graphic">
+                    <svg class="floating-pyramid pyramid-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,10 90,80 10,80" fill="rgba(255,154,68,0.1)" stroke="#ff9a44" stroke-width="2" filter="drop-shadow(0 0 8px #ff9a44)"/>
+                        <line x1="50" y1="10" x2="50" y2="60" stroke="#ff9a44" stroke-width="1"/>
+                        <line x1="50" y1="60" x2="90" y2="80" stroke="#ff9a44" stroke-width="1"/>
+                        <line x1="50" y1="60" x2="10" y2="80" stroke="#ff9a44" stroke-width="1"/>
+                    </svg>
+                    <svg class="floating-pyramid pyramid-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,10 90,80 10,80" fill="rgba(0,242,254,0.1)" stroke="#00f2fe" stroke-width="2" filter="drop-shadow(0 0 10px #00f2fe)"/>
+                        <polygon points="50,20 80,75 20,75" fill="none" stroke="#00f2fe" stroke-width="1" stroke-dasharray="4,4"/>
+                    </svg>
+                    <svg class="floating-pyramid pyramid-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,10 90,80 10,80" fill="none" stroke="#ff9a44" stroke-width="3" filter="drop-shadow(0 0 5px #ff9a44)"/>
+                    </svg>
+
+                    <div class="abstract-shapes">
+                        <svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="perspective: 1000px;">
+                            <defs>
+                                <linearGradient id="neonOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff9a44" />
+                                    <stop offset="100%" stop-color="#ffea00" />
+                                </linearGradient>
+                                <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f2fe" />
+                                    <stop offset="100%" stop-color="#4facfe" />
+                                </linearGradient>
+                                <filter id="glowHeavy" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="15" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+                            <g transform="translate(400, 400)" style="transform-style: preserve-3d;">
+                                <g style="animation: spinSlowZ 40s linear infinite;">
+                                    <ellipse cx="0" cy="0" rx="280" ry="100" fill="none" stroke="url(#neonCyan)" stroke-width="2" opacity="0.6" transform="rotate(30)" filter="url(#glowHeavy)"/>
+                                    <ellipse cx="0" cy="0" rx="280" ry="100" fill="none" stroke="url(#neonCyan)" stroke-width="2" opacity="0.6" transform="rotate(-30)"/>
+                                    <circle cx="0" cy="0" r="300" fill="none" stroke="url(#neonCyan)" stroke-width="1" stroke-dasharray="10 20" opacity="0.4"/>
+                                </g>
+                                <g style="animation: spinSlowZ 25s linear infinite reverse;">
+                                    <path d="M 0 -200 L 173 -100 L 173 100 L 0 200 L -173 100 L -173 -100 Z" fill="rgba(255, 154, 68, 0.05)" stroke="url(#neonOrange)" stroke-width="3" filter="url(#glowHeavy)"/>
+                                    <path d="M 0 -150 L 130 -75 L 130 75 L 0 150 L -130 75 L -130 -75 Z" fill="none" stroke="url(#neonOrange)" stroke-width="1.5" transform="rotate(30)"/>
+                                    <line x1="0" y1="-200" x2="0" y2="200" stroke="url(#neonOrange)" stroke-width="1" opacity="0.7"/>
+                                    <line x1="-173" y1="-100" x2="173" y2="100" stroke="url(#neonOrange)" stroke-width="1" opacity="0.7"/>
+                                    <line x1="-173" y1="100" x2="173" y2="-100" stroke="url(#neonOrange)" stroke-width="1" opacity="0.7"/>
+                                </g>
+                                <g style="animation: spinSlowZ 10s linear infinite;">
+                                    <path d="M 0 -80 L 80 0 L 0 80 L -80 0 Z" fill="rgba(0, 242, 254, 0.1)" stroke="url(#neonCyan)" stroke-width="4" filter="url(#glowHeavy)"/>
+                                    <circle cx="0" cy="0" r="20" fill="#fff" filter="drop-shadow(0 0 15px #00f2fe)"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-container">
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="40" fill="rgba(0, 242, 254, 0.05)" stroke="var(--accent-cyan)" stroke-width="2" filter="drop-shadow(0 0 8px var(--accent-cyan))"/>
+                        <ellipse cx="50" cy="50" rx="15" ry="40" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" opacity="0.8"/>
+                        <ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" opacity="0.8"/>
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="var(--accent-cyan)" stroke-width="1.5"/>
+                        <line x1="10" y1="50" x2="90" y2="50" stroke="var(--accent-cyan)" stroke-width="1.5"/>
+                        <circle cx="35" cy="20" r="4" fill="#ff9a44" filter="drop-shadow(0 0 5px #ff9a44)"/>
+                        <circle cx="70" cy="70" r="3" fill="#fff" filter="drop-shadow(0 0 4px #fff)"/>
+                    </svg>
+                    <h3>MODERN WEBSITES</h3>
+                    <p>Clarity, Speed, Engagement</p>
+                    <button class="card-btn">VIEW WEB WORK</button>
+                </div>
+
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="var(--accent-blue)" stroke-width="2" fill="none" filter="drop-shadow(0 0 8px var(--accent-blue))">
+                            <circle cx="35" cy="40" r="22" fill="rgba(79, 172, 254, 0.05)"/>
+                            <path d="M 35 10 L 35 18 M 35 62 L 35 70 M 5 40 L 13 40 M 57 40 L 65 40 M 17 22 L 23 28 M 47 52 L 53 58 M 17 58 L 23 52 M 47 28 L 53 22" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="35" cy="40" r="8" fill="var(--card-bg)"/>
+                            <circle cx="70" cy="70" r="14" stroke="#00f2fe" fill="rgba(0, 242, 254, 0.05)"/>
+                            <path d="M 70 50 L 70 56 M 70 84 L 70 90 M 50 70 L 56 70 M 84 70 L 90 70 M 56 56 L 60 60 M 80 80 L 84 84 M 56 84 L 60 80 M 80 56 L 84 60" stroke="#00f2fe" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="70" cy="70" r="5" fill="var(--card-bg)"/>
+                        </g>
+                    </svg>
+                    <h3>WEB APPLICATIONS</h3>
+                    <p>Scale, Interactivity, Seamless UX</p>
+                    <button class="card-btn">VIEW APP WORK</button>
+                </div>
+
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="25" y="10" width="50" height="80" rx="8" fill="rgba(0, 255, 135, 0.05)" stroke="var(--accent-green)" stroke-width="2.5" filter="drop-shadow(0 0 8px var(--accent-green))"/>
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="var(--accent-green)" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+                        <line x1="42" y1="18" x2="58" y2="18" stroke="var(--accent-green)" stroke-width="3" stroke-linecap="round"/>
+                        <text x="31" y="55" fill="#fff" font-size="13" font-weight="800" font-family="sans-serif">iOS</text>
+                    </svg>
+                    <h3>HYBRID APPLICATIONS</h3>
+                    <p>Cross-platform Efficiency, Native Feel, Dynamic Content</p>
+                    <button class="card-btn">VIEW HYBRID WORK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILLS SECTION -->
+        <div id="skills" class="page-section">
+            <div class="skills-header">
+                <h2>TECHNICAL STACK</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>FRONTEND</h3>
+                    <div class="skill-list">
+                        <div class="skill-item"><span class="skill-name">React / Next.js</span><span class="skill-level">EXPERT</span></div>
+                        <div class="skill-item"><span class="skill-name">Tailwind CSS</span><span class="skill-level">EXPERT</span></div>
+                        <div class="skill-item"><span class="skill-name">HTML & CSS</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">JS</span><span class="skill-level">INTERMEDIATE</span></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>BACKEND</h3>
+                    <div class="skill-list">
+                        <div class="skill-item"><span class="skill-name">Node.js</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">Django</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">PHP</span><span class="skill-level">EXPERT</span></div>
+                        <div class="skill-item"><span class="skill-name">Restful APIs</span><span class="skill-level">EXPERT</span></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>HYBRID  APP</h3>
+                    <div class="skill-list">
+                        <div class="skill-item"><span class="skill-name">Dart</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">Java and flutter</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">Django/Flask</span><span class="skill-level">ADVANCED</span></div>
+                        <div class="skill-item"><span class="skill-name">React Native</span><span class="skill-level">EXPERT</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div id="contact" class="page-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>LET'S<br><span style="color: var(--accent-cyan)">COLLABORATE</span></h2>
+                    <p>Ready to build the next generation of digital products? Drop a message and let's discuss your architectural vision.</p>
+                    <div style="margin-top: 3rem;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-orange)">EMAIL</p>
+                        <p style="font-size: 1.2rem; font-weight: 600;">-------</p>
+                    </div>
+                    <div style="margin-top: 3rem;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-orange)">Location</p>
+                        <p style="font-size: 1.2rem; font-weight: 600;">Ethiopia, Addis Ababa</p>
+                    </div>
+                    <div style="margin-top: 3rem;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-orange)">social</p>
+                        <p style="font-size: 1.2rem; font-weight: 600;">@henoktg_architect</p>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label>YOUR NAME</label>
+                        <input type="text" placeholder="Architect Name">
+                    </div>
+                    <div class="form-group">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" placeholder="email@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>MESSAGE</label>
+                        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="button" class="main-cta" style="width: 100%;">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            developed by Henok Tg © 2026 new portfolio
+        </footer>
+    </div>
+</body>
+</html>
